@@ -45,6 +45,11 @@ export default function HistoryItem({ entry, index, onDateChange, onDelete }: Hi
         </div>
 
         <div className="history-item-detail">
+          <span className="history-item-detail-label">Пауза</span>
+          <span className="history-item-detail-value">{entry.pause} min</span>
+        </div>
+
+        <div className="history-item-detail">
           <span className="history-item-detail-label">Изработено</span>
           <span className="history-item-detail-value">
             {formatHoursMinutes(entry.worked)}
