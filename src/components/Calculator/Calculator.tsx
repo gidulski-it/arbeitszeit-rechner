@@ -1,9 +1,20 @@
 import TimeInputGroup from './TimeInputGroup';
 import ResultsPanel from './ResultsPanel';
+import { CalculationResults } from '../../types';
+
+interface CalculatorProps {
+  startTime: string;
+  endTime: string;
+  targetHours: number;
+  results: CalculationResults;
+  onStartChange: (value: string) => void;
+  onEndChange: (value: string) => void;
+  onTargetChange: (value: number) => void;
+  onAddEntry: () => void;
+}
 
 /**
  * Main calculator component.
- * Combines time inputs and results panel in a card layout.
  */
 export default function Calculator({
   startTime,
@@ -14,7 +25,7 @@ export default function Calculator({
   onEndChange,
   onTargetChange,
   onAddEntry,
-}) {
+}: CalculatorProps) {
   const hasInput = Boolean(startTime && endTime);
 
   return (

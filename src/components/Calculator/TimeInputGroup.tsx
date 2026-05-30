@@ -1,6 +1,14 @@
+interface TimeInputGroupProps {
+  startTime: string;
+  endTime: string;
+  targetHours: number;
+  onStartChange: (value: string) => void;
+  onEndChange: (value: string) => void;
+  onTargetChange: (value: number) => void;
+}
+
 /**
  * Time input group — three fields: Start, End, Target hours.
- * Renders a responsive grid of styled input fields.
  */
 export default function TimeInputGroup({
   startTime,
@@ -9,7 +17,7 @@ export default function TimeInputGroup({
   onStartChange,
   onEndChange,
   onTargetChange,
-}) {
+}: TimeInputGroupProps) {
   return (
     <div className="input-grid">
       <div className="field">

@@ -1,15 +1,14 @@
 import { useState, useCallback, useRef } from 'react';
+import { ToastMessage } from '../types';
 
 /**
  * Custom hook for managing toast notifications.
- *
- * @returns {Object} Toast state and showToast function
  */
 export function useToast() {
-  const [toasts, setToasts] = useState([]);
-  const idCounter = useRef(0);
+  const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const idCounter = useRef<number>(0);
 
-  const showToast = useCallback((message, type = 'info') => {
+  const showToast = useCallback((message: string, type: ToastMessage['type'] = 'info'): void => {
     const id = ++idCounter.current;
 
     setToasts((prev) => [...prev, { id, message, type, exiting: false }]);
@@ -27,7 +26,7 @@ export function useToast() {
     }, 3000);
   }, []);
 
-  const dismissToast = useCallback((id) => {
+  const dismissToast = useCallback((id: number): void => {
     setToasts((prev) =>
       prev.map((t) => (t.id === id ? { ...t, exiting: true } : t))
     );

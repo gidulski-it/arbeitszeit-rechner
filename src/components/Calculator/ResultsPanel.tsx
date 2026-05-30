@@ -1,10 +1,16 @@
 import { formatHoursMinutes } from '../../utils/timeUtils';
+import { CalculationResults } from '../../types';
+
+interface ResultsPanelProps {
+  results: CalculationResults;
+  hasInput: boolean;
+  onAddEntry: () => void;
+}
 
 /**
  * Results panel showing calculated pause, worked hours, and Gleitzeit.
- * Includes color-coded Gleitzeit indicator and "Add Entry" button.
  */
-export default function ResultsPanel({ results, hasInput, onAddEntry }) {
+export default function ResultsPanel({ results, hasInput, onAddEntry }: ResultsPanelProps) {
   const { pause, worked, gleit } = results;
 
   const gleitClass = gleit > 0 ? 'positive' : gleit < 0 ? 'negative' : 'neutral';

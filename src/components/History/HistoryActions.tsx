@@ -1,3 +1,11 @@
+interface HistoryActionsProps {
+  hasEntries: boolean;
+  onPrint: () => void;
+  onExportTXT: () => void;
+  onExportCSV: () => void;
+  onReset: () => void;
+}
+
 /**
  * History action buttons — Print, Export TXT, Export CSV, Reset.
  */
@@ -7,7 +15,7 @@ export default function HistoryActions({
   onExportTXT,
   onExportCSV,
   onReset,
-}) {
+}: HistoryActionsProps) {
   if (!hasEntries) return null;
 
   return (

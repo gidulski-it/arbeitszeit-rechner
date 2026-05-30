@@ -7,6 +7,7 @@ import Toast from './components/UI/Toast';
 import { useCalculator } from './hooks/useCalculator';
 import { useToast } from './hooks/useToast';
 import { exportAsTXT, exportAsCSV, printHistory } from './utils/exportUtils';
+import { ConfirmState } from './types';
 
 export default function App() {
   const {
@@ -28,18 +29,18 @@ export default function App() {
   const { toasts, showToast } = useToast();
 
   // Dialog State
-  const [confirmState, setConfirmState] = useState({
+  const [confirmState, setConfirmState] = useState<ConfirmState>({
     isOpen: false,
     title: '',
     message: '',
     onConfirm: () => {},
   });
 
-  const closeConfirm = useCallback(() => {
+  const closeConfirm = useCallback((): void => {
     setConfirmState((prev) => ({ ...prev, isOpen: false }));
   }, []);
 
-  const triggerConfirm = useCallback((title, message, onConfirm) => {
+  const triggerConfirm = useCallback((title: string, message: string, onConfirm: () => void): void => {
     setConfirmState({
       isOpen: true,
       title,
@@ -51,11 +52,10 @@ export default function App() {
     });
   }, [closeConfirm]);
 
-  const handleAddEntry = useCallback(() => {
+  const handleAddEntry = useCallback((): void => {
     const success = addEntry();
     if (success) {
       showToast('Записът е добавен успешно!', 'success');
-      // Reset inputs after adding
       setStartTime('');
       setEndTime('');
     } else {
@@ -63,7 +63,7 @@ export default function App() {
     }
   }, [addEntry, showToast, setStartTime, setEndTime]);
 
-  const handleDeleteEntry = useCallback((index) => {
+  const handleDeleteEntry = useCallback((index: number): void => {
     triggerConfirm(
       'Изтриване на запис',
       'Сигурни ли сте, че искате да изтриете този запис?',
@@ -74,7 +74,7 @@ export default function App() {
     );
   }, [deleteEntry, triggerConfirm, showToast]);
 
-  const handleResetAll = useCallback(() => {
+  const handleResetAll = useCallback((): void => {
     triggerConfirm(
       'Рестартиране',
       'Сигурни ли сте, че искате да изтриете цялата история? Това действие е необратимо.',
@@ -85,17 +85,17 @@ export default function App() {
     );
   }, [resetAll, triggerConfirm, showToast]);
 
-  const handlePrint = useCallback(() => {
+  const handlePrint = useCallback((): void => {
     printHistory(entries);
     showToast('Подготовка за принтиране...', 'info');
   }, [entries, showToast]);
 
-  const handleExportTXT = useCallback(() => {
+  const handleExportTXT = useCallback((): void => {
     exportAsTXT(entries);
     showToast('Файлът се изтегля...', 'success');
   }, [entries, showToast]);
 
-  const handleExportCSV = useCallback(() => {
+  const handleExportCSV = useCallback((): void => {
     exportAsCSV(entries);
     showToast('CSV файлът се изтегля...', 'success');
   }, [entries, showToast]);

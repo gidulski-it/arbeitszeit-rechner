@@ -1,16 +1,11 @@
-/**
- * Arbeitszeit Rechner Pro — Export Utilities
- *
- * Functions for exporting history data as TXT and printing.
- */
-
+import { TimeEntry } from '../types';
 import { formatHoursMinutes } from './timeUtils';
 
 /**
  * Export history entries as a downloadable .txt file.
- * @param {Array} entries - Array of work time entries
+ * @param entries - Array of work time entries
  */
-export function exportAsTXT(entries) {
+export function exportAsTXT(entries: TimeEntry[]): void {
   if (!entries.length) return;
 
   let text = 'Arbeitszeit Historie\n';
@@ -44,9 +39,9 @@ export function exportAsTXT(entries) {
 
 /**
  * Export history entries as a downloadable .csv file.
- * @param {Array} entries - Array of work time entries
+ * @param entries - Array of work time entries
  */
-export function exportAsCSV(entries) {
+export function exportAsCSV(entries: TimeEntry[]): void {
   if (!entries.length) return;
 
   const header = 'Datum;Start;Ende;Pause (min);Gearbeitet (h);Gleitzeit (h)\n';
@@ -72,9 +67,9 @@ export function exportAsCSV(entries) {
 
 /**
  * Open a print-friendly window with history entries.
- * @param {Array} entries - Array of work time entries
+ * @param entries - Array of work time entries
  */
-export function printHistory(entries) {
+export function printHistory(entries: TimeEntry[]): void {
   if (!entries.length) return;
 
   let totalGleit = 0;
@@ -134,6 +129,8 @@ export function printHistory(entries) {
   `;
 
   const printWindow = window.open('', '_blank');
-  printWindow.document.write(html);
-  printWindow.document.close();
+  if (printWindow) {
+    printWindow.document.write(html);
+    printWindow.document.close();
+  }
 }

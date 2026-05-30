@@ -1,9 +1,14 @@
+import React from 'react';
 import ThemeToggle from '../UI/ThemeToggle';
 
+interface AppLayoutProps {
+  children: React.ReactNode;
+}
+
 /**
- * AppLayout component wrapping the application with responsive layouts.
+ * AppLayout component wrapping the application.
  */
-export default function AppLayout({ children }) {
+export default function AppLayout({ children }: AppLayoutProps) {
   return (
     <div className="app-layout">
       <header className="app-header">

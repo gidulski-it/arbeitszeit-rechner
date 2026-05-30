@@ -4,12 +4,12 @@ import { useState, useEffect, useCallback } from 'react';
  * Custom hook for persisting state in localStorage.
  * Automatically serializes/deserializes JSON data.
  *
- * @param {string} key - localStorage key
- * @param {*} initialValue - Default value if key doesn't exist
- * @returns {[*, Function]} Tuple of [value, setValue]
+ * @param key - localStorage key
+ * @param initialValue - Default value if key doesn't exist
+ * @returns Tuple of [value, setValue]
  */
-export function useLocalStorage(key, initialValue) {
-  const [storedValue, setStoredValue] = useState(() => {
+export function useLocalStorage<T>(key: string, initialValue: T): [T, (value: T | ((val: T) => T)) => void] {
+  const [storedValue, setStoredValue] = useState<T>(() => {
     try {
       const item = localStorage.getItem(key);
       return item !== null ? JSON.parse(item) : initialValue;
@@ -19,19 +19,21 @@ export function useLocalStorage(key, initialValue) {
     }
   });
 
-  const setValue = useCallback((value) => {
+  const setValue = useCallback((value: T | ((val: T) => T)) => {
     try {
-      const valueToStore = value instanceof Function ? value(storedValue) : value;
-      setStoredValue(valueToStore);
-      localStorage.setItem(key, JSON.stringify(valueToStore));
+      setStoredValue((prevValue) => {
+        const valueToStore = value instanceof Function ? value(prevValue) : value;
+        localStorage.setItem(key, JSON.stringify(valueToStore));
+        return valueToStore;
+      });
     } catch (error) {
       console.warn(`Error setting localStorage key "${key}":`, error);
     }
-  }, [key, storedValue]);
+  }, [key]);
 
   // Listen for changes from other tabs/windows
   useEffect(() => {
-    const handleStorageChange = (e) => {
+    const handleStorageChange = (e: StorageEvent) => {
       if (e.key === key && e.newValue !== null) {
         try {
           setStoredValue(JSON.parse(e.newValue));

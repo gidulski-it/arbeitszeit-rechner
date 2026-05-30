@@ -3,10 +3,9 @@ import { useEffect } from 'react';
 
 /**
  * Theme toggle button with sun/moon icon and animated transition.
- * Persists preference in localStorage and applies data-theme attribute to <html>.
  */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useLocalStorage('theme', 'light');
+  const [theme, setTheme] = useLocalStorage<string>('theme', 'light');
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);

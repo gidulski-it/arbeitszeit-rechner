@@ -1,8 +1,13 @@
+import { ToastMessage } from '../../types';
+
+interface ToastProps {
+  toasts: ToastMessage[];
+}
+
 /**
  * Toast notification component.
- * Renders a list of toast messages with auto-dismiss and exit animations.
  */
-export default function Toast({ toasts }) {
+export default function Toast({ toasts }: ToastProps) {
   if (!toasts.length) return null;
 
   const icons = {

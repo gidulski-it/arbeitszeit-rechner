@@ -1,10 +1,17 @@
 import { formatHoursMinutes, toInputDate } from '../../utils/timeUtils';
+import { TimeEntry } from '../../types';
+
+interface HistoryItemProps {
+  entry: TimeEntry;
+  index: number;
+  onDateChange: (index: number, value: string) => void;
+  onDelete: (index: number) => void;
+}
 
 /**
  * Individual history item displaying one work time entry.
- * Supports inline date editing and deletion.
  */
-export default function HistoryItem({ entry, index, onDateChange, onDelete }) {
+export default function HistoryItem({ entry, index, onDateChange, onDelete }: HistoryItemProps) {
   const gleitClass = entry.gleit > 0 ? 'positive' : entry.gleit < 0 ? 'negative' : '';
 
   return (

@@ -1,25 +1,21 @@
-/**
- * Arbeitszeit Rechner Pro — Time Utilities
- *
- * Pure functions for time calculations, formatting, and conversions.
- */
+import { CalculationResults } from '../types';
 
 /**
  * Convert a "HH:MM" time string to total minutes since midnight.
- * @param {string} timeStr - Time string in "HH:MM" format
- * @returns {number} Total minutes
+ * @param timeStr - Time string in "HH:MM" format
+ * @returns Total minutes
  */
-export function toMinutes(timeStr) {
+export function toMinutes(timeStr: string): number {
   const [hours, minutes] = timeStr.split(':').map(Number);
   return hours * 60 + minutes;
 }
 
 /**
  * Format decimal hours into a human-readable "Xh Ym" string.
- * @param {number} decimalHours - Hours as decimal (e.g., 7.5)
- * @returns {string} Formatted string like "7h 30m" or "-1h 15m"
+ * @param decimalHours - Hours as decimal (e.g., 7.5)
+ * @returns Formatted string like "7h 30m" or "-1h 15m"
  */
-export function formatHoursMinutes(decimalHours) {
+export function formatHoursMinutes(decimalHours: number): string {
   const sign = decimalHours < 0 ? '-' : '';
   const absolute = Math.abs(decimalHours);
   const hours = Math.floor(absolute);
@@ -29,29 +25,29 @@ export function formatHoursMinutes(decimalHours) {
 
 /**
  * Convert a date from "DD.MM.YYYY" format to "YYYY-MM-DD" (HTML input format).
- * @param {string} dateStr - Date in "DD.MM.YYYY" format
- * @returns {string} Date in "YYYY-MM-DD" format
+ * @param dateStr - Date in "DD.MM.YYYY" format
+ * @returns Date in "YYYY-MM-DD" format
  */
-export function toInputDate(dateStr) {
+export function toInputDate(dateStr: string): string {
   const [day, month, year] = dateStr.split('.');
   return `${year}-${month}-${day}`;
 }
 
 /**
  * Convert a date from "YYYY-MM-DD" (HTML input format) to "DD.MM.YYYY".
- * @param {string} dateStr - Date in "YYYY-MM-DD" format
- * @returns {string} Date in "DD.MM.YYYY" format
+ * @param dateStr - Date in "YYYY-MM-DD" format
+ * @returns Date in "DD.MM.YYYY" format
  */
-export function fromInputDate(dateStr) {
+export function fromInputDate(dateStr: string): string {
   const [year, month, day] = dateStr.split('-');
   return `${day}.${month}.${year}`;
 }
 
 /**
  * Get today's date in "DD.MM.YYYY" format.
- * @returns {string} Today's date formatted as "DD.MM.YYYY"
+ * @returns Today's date formatted as "DD.MM.YYYY"
  */
-export function getTodayFormatted() {
+export function getTodayFormatted(): string {
   const d = new Date();
   const day = String(d.getDate()).padStart(2, '0');
   const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -67,12 +63,16 @@ export function getTodayFormatted() {
  * - After 6h 15m (375 min): +15 min pause
  * - After 9h 45m (585 min): +15 min pause
  *
- * @param {string} startTime - Start time "HH:MM"
- * @param {string} endTime - End time "HH:MM"
- * @param {number} targetHours - Target work hours (Soll-Arbeitszeit)
- * @returns {{ pause: number, worked: number, gleit: number }} Calculation results
+ * @param startTime - Start time "HH:MM"
+ * @param endTime - End time "HH:MM"
+ * @param targetHours - Target work hours (Soll-Arbeitszeit)
+ * @returns Calculation results
  */
-export function calculateWorkTime(startTime, endTime, targetHours) {
+export function calculateWorkTime(
+  startTime: string,
+  endTime: string,
+  targetHours: number
+): CalculationResults {
   let startMinutes = toMinutes(startTime);
   let endMinutes = toMinutes(endTime);
 

@@ -1,10 +1,21 @@
 import { formatHoursMinutes } from '../../utils/timeUtils';
 import HistoryItem from './HistoryItem';
 import HistoryActions from './HistoryActions';
+import { TimeEntry } from '../../types';
+
+interface HistoryPanelProps {
+  entries: TimeEntry[];
+  totalGleit: number;
+  onDateChange: (index: number, value: string) => void;
+  onDelete: (index: number) => void;
+  onPrint: () => void;
+  onExportTXT: () => void;
+  onExportCSV: () => void;
+  onReset: () => void;
+}
 
 /**
  * History panel — displays all saved entries with totals and action buttons.
- * Entries are displayed in reverse chronological order.
  */
 export default function HistoryPanel({
   entries,
@@ -15,7 +26,7 @@ export default function HistoryPanel({
   onExportTXT,
   onExportCSV,
   onReset,
-}) {
+}: HistoryPanelProps) {
   const reversedEntries = [...entries].reverse();
   const totalClass = totalGleit > 0 ? 'positive' : totalGleit < 0 ? 'negative' : '';
 
