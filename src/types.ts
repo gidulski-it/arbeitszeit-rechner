@@ -27,3 +27,10 @@ export interface ConfirmState {
   message: string;
   onConfirm: () => void;
 }
+
+export interface PauseRule {
+  id: string;
+  thresholdMinutes: number; // От колко изработени минути се активира
+  pauseMinutes: number;     // Колко минути пауза се добавят
+}
+

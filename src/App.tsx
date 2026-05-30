@@ -24,6 +24,12 @@ export default function App() {
     updateEntryDate,
     deleteEntry,
     resetAll,
+    
+    // Pause rules hooks elements
+    pauseRules,
+    addPauseRule,
+    deletePauseRule,
+    resetPauseRules,
   } = useCalculator();
 
   const { toasts, showToast } = useToast();
@@ -100,6 +106,17 @@ export default function App() {
     showToast('CSV файлът се изтегля...', 'success');
   }, [entries, showToast]);
 
+  const handleResetPauseRules = useCallback((): void => {
+    triggerConfirm(
+      'Възстановяване на настройките',
+      'Сигурни ли сте, че искате да възстановите стандартните правила за паузи?',
+      () => {
+        resetPauseRules();
+        showToast('Стандартните правила бяха възстановени.', 'info');
+      }
+    );
+  }, [resetPauseRules, triggerConfirm, showToast]);
+
   return (
     <AppLayout>
       <Calculator
@@ -111,6 +128,11 @@ export default function App() {
         onEndChange={setEndTime}
         onTargetChange={setTargetHours}
         onAddEntry={handleAddEntry}
+        
+        pauseRules={pauseRules}
+        onAddPauseRule={addPauseRule}
+        onDeletePauseRule={deletePauseRule}
+        onResetPauseRules={handleResetPauseRules}
       />
 
       <HistoryPanel
